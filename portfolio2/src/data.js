@@ -23,7 +23,8 @@ export const PROFILE = {
     "challenge course facilitator",
     "foodie",
   ],
-  lookingFor: "[What I'm looking for right now: e.g. coffee chats about product, data roles for summer 2028, Edinburgh recs]",
+  lookingFor:
+    "My inbox is open for pretty much anything: coffee chats about product or data, roles for summer 2028, Edinburgh recs, your favorite song right now, or a workout I should try. Got recs? Send them. Want recs? Ask away.",
 };
 
 // The apps on the desktop. `id` is also the link: yoursite.com/#/hobbies
@@ -43,7 +44,10 @@ export const WORK = [
     place: "Mountain View, CA",
     dates: "Summer 2027",
     tint: "pink",
-    points: ["Joining the PM internship program in summer 2027 ✦", "[What team / what you're excited to build]"],
+    points: [
+      "12 weeks in Mountain View, starting May 16, 2027 ✦",
+      "Excited to dig into Intuit's Design for Delight approach and work on both B2B and B2C products.",
+    ],
   },
   {
     role: "Data Engineer Intern",
@@ -51,6 +55,7 @@ export const WORK = [
     place: "Ithaca, NY · Hybrid",
     dates: "Jun – Sep 2026",
     tint: "beige",
+    intro: "Wrangled big(ger) data and came out a true believer in SQL and a well-built pipeline.",
     points: [
       "Migrated an ETL pipeline (Kuali + Workday) processing 4M+ rows from MySQL to Redshift for a university-wide expense dashboard.",
       "Rebuilt CTE-heavy logic as stored procedures to enable parallelization, targeting ~3x faster dashboard loads.",
@@ -58,7 +63,7 @@ export const WORK = [
     ],
   },
   {
-    role: "Student Coordinator & Challenge Course Facilitator",
+    role: "Student Coordinator",
     org: "Cornell Outdoor Education · Team & Leadership Center",
     place: "Ithaca, NY",
     dates: "Apr 2024 – Present",
@@ -66,16 +71,17 @@ export const WORK = [
     points: [
       "Mined client data back to 2006 to find lapsed segments; re-engagement won back 10 clients (~$4,500).",
       "Redesigned the feedback + staff-interest workflow, raising applicant capture 20%.",
-      "Facilitate programs for 100+ clients across 40+ orgs: 99% satisfaction, 90% return rate.",
     ],
   },
   {
     role: "Front of House",
     org: "Panera Bread",
     place: "Ithaca, NY",
-    dates: "[dates]",
+    dates: "2022 – 2024",
     tint: "mint",
-    points: ["[Two years on the register and the floor: what it taught you about customers]"],
+    points: [
+      "My first customer-facing job, where I learned how fast a friendly hello can turn a rush into a good day, and memorized way too many people's coffee orders. ☕",
+    ],
   },
 ];
 
@@ -102,7 +108,7 @@ export const PROJECTS = [
     description:
       "Analyzed 245K rows of airfare + CPI data (1993–2024). Real fares fell ~39% since 1993 (R² = 0.77) even though nominal prices look like they rose.",
     tags: ["pandas", "scikit-learn", "SQL"],
-    link: "", // TODO: GitHub repo link
+    link: "https://github.com/sophiaescalante/Airfare-Analysis",
     status: "done",
   },
   {
@@ -110,17 +116,52 @@ export const PROJECTS = [
     tagline: "A music journal for your listening history",
     description: "A zoomable timeline of my listening history: genre maps, loops, and notes tagged to moments in time.",
     tags: ["Python", "JavaScript", "API"],
-    link: "",
+    link: "https://github.com/sophiaescalante/listening-log",
     status: "building",
+  },
+  {
+    name: "Cereal Dashboard",
+    tagline: "Which cereal wins on macros?",
+    description: "A just-for-fun data viz project: an R Shiny app that compares the macros of cereals across brands, plus a little game.",
+    tags: ["R", "Shiny", "Data viz"],
+    link: "https://github.com/sophiaescalante/Cereal-Dashboard",
+    status: "done",
   },
   {
     name: "This website!",
     tagline: "sophia.os, built in React",
     description: "The site you're on: React + Vite, real 3D letters in Three.js, a hand-drawn SVG mini-me, and a lot of pink.",
     tags: ["React", "Three.js", "SVG"],
-    link: "",
+    link: "https://github.com/sophiaescalante/personal_website",
     status: "building",
   },
+];
+
+// The hackathons card on the Projects tab.
+export const HACKATHONS = [
+  {
+    name: "ReMix",
+    event: "Cornell Food Hackathon",
+    year: "2026",
+    description: "A breakfast pudding mix brand, taken from idea to product concept and branding in one weekend.",
+    link: "https://hackathon.cornell.edu/food",
+    linkLabel: "the hackathon",
+  },
+  {
+    name: "CTLChat",
+    event: "Claude Builders Hackathon",
+    year: "2025",
+    description:
+      "An AI chatbot built with Claude. I turned the Team & Leadership Center's 90+ page activity guide into a RAG system so facilitators can plan programs step by step and get game recommendations.",
+    link: "https://github.com/sophiaescalante/CTLChat",
+    linkLabel: "GitHub",
+  },
+];
+
+// Case studies: brand, the problem, and my recommendation (one line each).
+// Empty list shows a "coming soon" card. TODO: add your case work!
+export const CASE_STUDIES = [
+  // { brand: "[BRAND]", problem: "[the problem]", rec: "[my recommendation]", link: "" },
 ];
 
 export const SCHOOL = {
@@ -128,21 +169,25 @@ export const SCHOOL = {
   degree: "B.S. Information Science · Data Science concentration",
   minor: "Minor in Business (SC Johnson College of Business)",
   dates: "Aug 2024 – May 2028",
-  coursework: [
-    "Data Science & Visualization",
-    "Probability & Statistics",
-    "Causal Inference",
-    "Linear Algebra",
-    "Object-Oriented Programming",
-    "Qualitative Research & Design",
-    "Accounting & Finance",
-    "Project Management",
+  // Favorites get the big highlighted cards; `also` shows as little tags inside.
+  favorites: [
+    { name: "Data Science & Visualization", emoji: "📊", also: ["Linear Algebra"] },
+    { name: "Project Management", emoji: "🗂️" },
+    { name: "Qualitative Research & Design", emoji: "🔍" },
+    { name: "Object-Oriented Programming", emoji: "☕" },
   ],
+  // Everything else from the résumé, as small tags.
+  coursework: ["Probability & Statistics", "Causal Inference", "Accounting & Finance"],
   thisSemester: ["Networks", "Business Intelligence Systems", "Sports Analytics in Practice", "Communication & Technology", "Causal Inference"],
+  research: {
+    role: "Undergraduate Research Assistant",
+    place: "Cornell University",
+    note: "Just getting started on a project about AI tools for scaling public participation. More soon!", // TODO: edit once you have details
+  },
   abroad: {
     school: "University of Edinburgh",
     dates: "Spring 2027 · visiting student",
-    note: "[What you're taking / most excited for]",
+    note: "Excited to learn in a new country at a school known worldwide for its work in artificial intelligence, and to travel and meet as many new people as I can.",
   },
 };
 
@@ -151,21 +196,24 @@ export const CAMPUS = [
     role: "Director of Operations",
     org: "Project Level the Field · Cornell Chapter",
     dates: "Aug 2024 – Present",
+    steps: ["Mentor", "Director of Operations"], // shows the progression
     blurb: "Grew our partner network to 6 schools and connected 50+ students with mentors.",
+    link: "https://www.projectlevelthefield.com", // national site (multiple chapters)
+    linkLabel: "Project LTF",
     tint: "pink",
   },
   {
     role: "Communications Chair",
     org: "Cornell Barbell Club",
     dates: "Sep 2025 – Present",
-    blurb: "Run @cornell_barbell_club, spotlight athletes, and lead brand outreach for sponsorships.",
+    blurb: "Run @cornell_barbell_club, spotlight athletes, and lead brand outreach. Ivy League Cup (USA Powerlifting) back to back, 2025 + 2026. 🏆",
     tint: "butter",
   },
   {
-    role: "[ROLE]",
-    org: "[Another org: CTLC, a hackathon, ...]",
-    dates: "[dates]",
-    blurb: "[One line on what you do there]",
+    role: "Challenge Course Facilitator",
+    org: "Cornell Outdoor Education · Team & Leadership Center",
+    dates: "Apr 2024 – Present",
+    blurb: "Facilitate team-building programs for 100+ clients across 40+ orgs: 99% satisfaction, 90% return rate.",
     tint: "sky",
   },
 ];
@@ -173,17 +221,43 @@ export const CAMPUS = [
 /* ───────────────────────── ABOUT ───────────────────────── */
 
 export const ABOUT = {
-  story: [
-    "[Where I come from: growing up in Ithaca, speaking English and Spanish at home, ...]",
-    "[Why product + data: the moment it clicked for you]",
-    "[What I'm like on a team / what people come to you for]",
+  // The scrolling timeline. `accent: true` makes a small personal dot.
+  timeline: [
+    {
+      when: "Freshman year · 2024",
+      title: "What's a PM?",
+      text: "First-gen and on a technical path, I kept hearing \"PM\" and never quite asked what it meant.",
+    },
+    {
+      when: "Fall 2025",
+      title: "The question",
+      text: "A Women in Computing mentor asked, \"Have you thought about product management?\" That's when it clicked.",
+    },
+    {
+      when: "Spring 2026",
+      title: "Coffee chat era",
+      text: "I coffee-chatted with basically everyone: data scientists, analysts, engineers, PMs, data governance. Qualitative Research & Design sealed it, and my business minor ties it all together.",
+    },
+    { when: "2025 + 2026", title: "Ivy League Cup", text: "Back-to-back meets with Cornell Barbell. 🏋️", accent: true },
+    {
+      when: "Summer 2026",
+      title: "Big(ger) data",
+      text: "Data engineering intern at Cornell RAIS, moving 4M+ rows from MySQL to Redshift.",
+    },
+    {
+      when: "Fall 2026",
+      title: "ReMix + Intuit",
+      text: "Built ReMix at the Cornell Food Hackathon and signed with Intuit. ✦",
+    },
+    { when: "Spring 2027", title: "Edinburgh", text: "Studying abroad at the University of Edinburgh. 🏰" },
+    { when: "Summer 2027", title: "PM Intern @ Intuit", text: "Product management in Mountain View, CA.", now: true },
   ],
   facts: [
-    "I've been powerlifting for 5+ years and compete with USAPL.",
-    "I grew up speaking English and Spanish, and I'm working on my French.",
+    "I grew up speaking Spanish at home; my family's Venezuelan 🇻🇪",
+    "I'm allergic to peas and lentils, so yes, I check every soup.",
+    "I've been powerlifting for 4+ years and compete with USA Powerlifting.",
     "I've led 100+ team-building programs as a challenge course facilitator (yes, the ropes course kind).",
     "I'm studying abroad in Edinburgh in spring 2027.",
-    "[A weird or wonderful fact about you]",
   ],
 };
 
@@ -333,11 +407,10 @@ export const PLAYLIST_QUIZ = [
 ];
 
 export const FOODS = [
-  { emoji: "🍜", prompt: "Comfort food from home", answer: "[TODO]" },
-  { emoji: "🥩", prompt: "Post-meet meal", answer: "[TODO]" },
-  { emoji: "📍", prompt: "Best bite in Ithaca", answer: "[TODO]" },
-  { emoji: "🍰", prompt: "Sweet tooth pick", answer: "[TODO]" },
-  { emoji: "🌍", prompt: "Can't wait to try in Edinburgh", answer: "[TODO]" },
+  { emoji: "🫓", prompt: "Arepa (Venezuelan style)", answer: "home in a corn pocket 🇻🇪" },
+  { emoji: "🍜", prompt: "Lemongrass vermicelli", answer: "the bowl I'd order every week" },
+  { emoji: "🌮", prompt: "Tacos al pastor", answer: "pineapple on top, non-negotiable" },
+  { emoji: "🍗", prompt: "Jerk chicken", answer: "worth every napkin" },
   { emoji: "🍎", prompt: "Gym bag snack", answer: "an apple, obviously" },
 ];
 

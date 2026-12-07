@@ -2894,3 +2894,291 @@ p + p {
     opacity: 0;
   }
 }
+
+/* ── about: scrolling timeline ── */
+.timeline-card {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.timeline {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0 0 0 34px;
+  position: relative;
+}
+/* the track: a pink + cream checker ribbon */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: repeating-conic-gradient(var(--pink-400) 0 25%, var(--pink-50) 0 50%) 0 0 / 8px 8px;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 22px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+.tl-item.is-in {
+  opacity: 1;
+  transform: none;
+}
+.tl-dot {
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #fff;
+  background: var(--accent);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1) 0.1s;
+}
+.tl-item.is-in .tl-dot {
+  transform: scale(1);
+}
+.tl-item--accent .tl-dot {
+  width: 18px;
+  height: 18px;
+  left: -30px;
+  background: var(--butter);
+  color: var(--accent-deep);
+}
+.tl-item--now .tl-dot {
+  background: var(--hot);
+  animation: tl-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tl-pulse {
+  50% {
+    box-shadow: 2px 2px 0 var(--ink), 0 0 0 7px rgba(255, 73, 193, 0.22);
+  }
+}
+/* sticker-style date label */
+.tl-when {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.tl-item:nth-child(even) .tl-when {
+  background: var(--pink-100);
+  transform: rotate(1.2deg);
+}
+.tl-item--accent .tl-when {
+  background: var(--mint);
+}
+.tl-body {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.tl-item--accent .tl-body {
+  background: transparent;
+  border-style: dashed;
+  padding: 6px 12px;
+}
+.tl-title {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.tl-body p {
+  margin: 0;
+}
+
+/* ── about: plain-text email + copy ── */
+.email-copy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 8px 10px 8px 14px;
+  color: var(--ink);
+  background: var(--beige);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.email-copy-label {
+  font-size: 12px;
+  color: var(--muted-ink);
+}
+.email-copy-text {
+  font-size: 17px;
+  font-weight: 700;
+  user-select: all;
+  word-break: break-all;
+}
+.connect-big .email-copy-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── experience ── */
+.job-intro {
+  margin: 6px 0 4px;
+  font-style: italic;
+}
+
+/* ── academics: hackathons + case studies ── */
+.hack-card {
+  padding: 12px;
+}
+.hack-inner {
+  height: 100%;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+.hack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.hack-list li + li {
+  padding-top: 14px;
+  border-top: 2px dashed var(--ink);
+}
+.hack-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hack-head .h4 {
+  margin: 0;
+}
+.hack-event {
+  margin: 2px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.hack-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.case-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.case {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.case p {
+  margin: 4px 0;
+}
+.case-label {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  background: var(--pink-100);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+/* ── academics: favorite classes ── */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.fav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.fav-emoji {
+  font-size: 22px;
+}
+.fav-name {
+  font-weight: 800;
+  line-height: 1.25;
+}
+.fav-also {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fav-more {
+  margin: 18px 0 0;
+}
+
+/* ── campus: role progression ── */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 6px 0 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.steps li {
+  padding: 2px 9px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.steps li + li::before {
+  content: "→ ";
+  margin-left: -2px;
+}
+.steps li:last-child {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-item,
+  .tl-dot {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .tl-item--now .tl-dot {
+    animation: none;
+  }
+}

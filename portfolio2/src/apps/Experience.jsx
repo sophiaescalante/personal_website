@@ -16,6 +16,7 @@ export default function Experience() {
                 <span>{j.place}</span>
               </div>
             </div>
+            {j.intro && <p className="job-intro">{j.intro}</p>}
             <ul className="bullets">
               {j.points.map((p) => (
                 <li key={p}>{p}</li>
