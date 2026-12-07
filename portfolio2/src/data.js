@@ -26,13 +26,12 @@ export const PROFILE = {
   lookingFor: "[What I'm looking for right now: e.g. coffee chats about product, data roles for summer 2028, Edinburgh recs]",
 };
 
-// The five apps on the desktop. `id` is also the link: yoursite.com/#/hobbies
+// The apps on the desktop. `id` is also the link: yoursite.com/#/hobbies
 export const APPS = [
   { id: "experience", name: "experience", file: "experience.app", icon: "/icons/experience.svg" },
   { id: "academics", name: "academics", file: "academics.app", icon: "/icons/academics.svg" },
   { id: "about", name: "about me", file: "about_me.app", icon: "/icons/about.svg" },
   { id: "hobbies", name: "hobbies", file: "hobbies.app", icon: "/icons/hobbies.svg" },
-  { id: "fun", name: "fun", file: "fun.app", icon: "/icons/fun.svg" },
 ];
 
 /* ───────────────────────── EXPERIENCE ───────────────────────── */

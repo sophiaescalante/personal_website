@@ -9,8 +9,7 @@ const SAYS = {
   experience: ["clocking in!", "hire me? ♡"],
   academics: ["study break?", "go big red!"],
   about: ["hi, it's me!", "nice to meet u"],
-  hobbies: ["light weight!", "chalk up!", "wanderlust ✈"],
-  fun: ["yum!!", "turn it up ♪", "you got this ♡"],
+  hobbies: ["light weight!", "turn it up ♪", "wanderlust ✈", "yum!!", "you got this ♡"],
 };
 
 export default function Buddy({ route }) {

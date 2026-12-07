@@ -8,9 +8,17 @@ import { APPS } from "./data";
 import "./App.css";
 
 // Routes live in the URL hash so every app has its own shareable link
-// without any server setup: /#/hobbies, /#/fun, ...
+// without any server setup: /#/hobbies, /#/hobbies/music, ...
+// Old links to the Fun app (#/fun/music) now open the same tab inside Hobbies.
+const MOVED = { fun: "hobbies" };
+
 function readRoute() {
-  const id = window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0];
+  const parts = window.location.hash.replace(/^#\/?/, "").split(/[/?]/);
+  if (MOVED[parts[0]]) {
+    window.history.replaceState(null, "", `#/${[MOVED[parts[0]], ...parts.slice(1)].join("/")}`);
+    parts[0] = MOVED[parts[0]];
+  }
+  const id = parts[0];
   return APPS.some((a) => a.id === id) ? id : "home";
 }
 

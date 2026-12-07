@@ -6,14 +6,12 @@ import Experience from "../apps/Experience";
 import Academics from "../apps/Academics";
 import About from "../apps/About";
 import Hobbies from "../apps/Hobbies";
-import Fun from "../apps/Fun";
 
 const CONTENT = {
   experience: { kicker: "✧ Experience ✧", title: "Where I've been building", C: Experience },
   academics: { kicker: "✧ Academics ✧", title: "Projects, classes & campus", tabs: ["projects", "classes", "campus"], C: Academics },
   about: { kicker: "✧ About me ✧", title: "The longer story", C: About },
-  hobbies: { kicker: "✧ Hobbies ✧", title: "Things I train for", tabs: ["lifting", "travel"], C: Hobbies },
-  fun: { kicker: "✧ Fun ✧", title: "Silly stuff I love", tabs: ["music", "food", "play"], C: Fun },
+  hobbies: { kicker: "✧ Hobbies ✧", title: "Things I love", tabs: ["lifting", "music", "travel", "food", "play"], C: Hobbies },
 };
 
 function readTab(tabs) {
@@ -35,6 +33,13 @@ export default function AppWindow({ app, goHome, theme, setTheme }) {
   const [tab, setTabState] = useState(() => readTab(meta.tabs));
   const [lift, setLift] = useState(0);
   const [leaving, setLeaving] = useState(false);
+
+  // follow the URL if it changes while this app is open (e.g. a link to #/hobbies/music)
+  useEffect(() => {
+    const onHash = () => setTabState(readTab(meta.tabs));
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [meta.tabs]);
 
   const setTab = (t) => {
     setTabState(t);
